@@ -1,0 +1,28 @@
+﻿@model List<assignmenteighteen.Models.Student>
+
+<h2>Students List</h2>
+<p><a asp-action="Create">Add New Student</a></p>
+
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Course</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Id</td>
+            <td>@s.StudentName</td>
+            <td>@s.Age</td>
+            <td>@s.Course</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@s.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@s.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@s.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
